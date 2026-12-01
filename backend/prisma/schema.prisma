@@ -1,0 +1,154 @@
+// ProjetaTI - Gestão Empresarial de Projetos de TI
+// Modelo de dados (Prisma ORM + PostgreSQL)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Perfil {
+  ADMIN
+  GERENTE
+  COLABORADOR
+}
+
+enum StatusProjeto {
+  PLANEJAMENTO
+  EM_ANDAMENTO
+  PAUSADO
+  CONCLUIDO
+  CANCELADO
+}
+
+enum StatusTarefa {
+  A_FAZER
+  EM_ANDAMENTO
+  EM_REVISAO
+  CONCLUIDA
+}
+
+enum Prioridade {
+  BAIXA
+  MEDIA
+  ALTA
+  CRITICA
+}
+
+enum Metodologia {
+  SCRUM
+  KANBAN
+  CASCATA
+  HIBRIDA
+}
+
+enum NivelRisco {
+  BAIXO
+  MEDIO
+  ALTO
+}
+
+// Usuários do sistema (equipe da empresa de TI)
+model Usuario {
+  id        String   @id @default(uuid()) @db.VarChar(36)
+  nome      String   @db.VarChar(60)
+  email     String   @unique @db.VarChar(80)
+  senha     String?  @db.VarChar(60) // null quando o usuário entra só com o Google
+  googleId  String?  @unique @db.VarChar(40)
+  foto      String?  @db.Text
+  cargo     String?  @db.VarChar(50)
+  perfil    Perfil   @default(COLABORADOR)
+  valorHora Decimal  @default(0) @db.Decimal(8, 2)
+  ativo     Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  projetosGerenciados Projeto[] @relation("GerenteProjeto")
+  tarefas             Tarefa[]
+
+  @@map("usuarios")
+}
+
+// Empresas clientes que contratam os projetos
+model Cliente {
+  id        Int      @id @default(autoincrement())
+  nome      String   @db.VarChar(80)
+  cnpj      String?  @unique @db.VarChar(18)
+  email     String?  @db.VarChar(80)
+  telefone  String?  @db.VarChar(20)
+  segmento  String?  @db.VarChar(40)
+  cidade    String?  @db.VarChar(40)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  projetos Projeto[]
+
+  @@map("clientes")
+}
+
+model Projeto {
+  id              Int           @id @default(autoincrement())
+  nome            String        @db.VarChar(100)
+  descricao       String        @db.Text
+  tecnologias     String?       @db.VarChar(200)
+  metodologia     Metodologia   @default(SCRUM)
+  status          StatusProjeto @default(PLANEJAMENTO)
+  prioridade      Prioridade    @default(MEDIA)
+  orcamento       Decimal       @db.Decimal(12, 2)
+  dataInicio      DateTime      @db.Date
+  dataPrevistaFim DateTime      @db.Date
+  dataConclusao   DateTime?     @db.Date
+
+  clienteId Int
+  cliente   Cliente @relation(fields: [clienteId], references: [id])
+  gerenteId String  @db.VarChar(36)
+  gerente   Usuario @relation("GerenteProjeto", fields: [gerenteId], references: [id])
+
+  // Campos preenchidos pela análise de risco com IA (Gemini).
+  // Ficam salvos no banco para não consultar a IA a cada exibição.
+  riscoNivel         NivelRisco?
+  riscoPontuacao     Int?
+  riscoResumo        String?     @db.Text
+  riscoFatores       String[]
+  riscoRecomendacoes String[]
+  riscoOrigem        String?     @db.VarChar(20) // "gemini" ou "heuristica"
+  riscoAnalisadoEm   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tarefas Tarefa[]
+
+  @@index([status])
+  @@index([clienteId])
+  @@map("projetos")
+}
+
+model Tarefa {
+  id               Int          @id @default(autoincrement())
+  titulo           String       @db.VarChar(120)
+  descricao        String?      @db.Text
+  status           StatusTarefa @default(A_FAZER)
+  prioridade       Prioridade   @default(MEDIA)
+  horasEstimadas   Float        @default(0)
+  horasTrabalhadas Float        @default(0)
+  dataLimite       DateTime?    @db.Date
+  concluidaEm      DateTime?
+  geradaPorIA      Boolean      @default(false)
+
+  projetoId     Int
+  projeto       Projeto  @relation(fields: [projetoId], references: [id], onDelete: Cascade)
+  responsavelId String?  @db.VarChar(36)
+  responsavel   Usuario? @relation(fields: [responsavelId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([projetoId])
+  @@index([responsavelId])
+  @@index([status])
+  @@map("tarefas")
+}

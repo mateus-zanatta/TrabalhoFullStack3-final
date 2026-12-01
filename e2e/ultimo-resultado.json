@@ -1,0 +1,108 @@
+{
+  "data": "2026-11-26T14:07:24.365Z",
+  "resultados": [
+    {
+      "etapa": "Tela de login abre com contas de demonstração",
+      "resultado": "OK",
+      "tempo": "1177 ms"
+    },
+    {
+      "etapa": "Login inválido mostra mensagem de erro",
+      "resultado": "OK",
+      "tempo": "381 ms"
+    },
+    {
+      "etapa": "Login do administrador leva ao dashboard",
+      "resultado": "OK",
+      "tempo": "914 ms"
+    },
+    {
+      "etapa": "Dashboard exibe KPIs e gráficos (Recharts)",
+      "resultado": "OK",
+      "tempo": "6014 ms"
+    },
+    {
+      "etapa": "Botão \"Ver tabela\" mostra os dados do gráfico em tabela",
+      "resultado": "OK",
+      "tempo": "77 ms"
+    },
+    {
+      "etapa": "Relatório executivo com IA é gerado",
+      "resultado": "OK",
+      "tempo": "779 ms"
+    },
+    {
+      "etapa": "Lista de projetos com busca",
+      "resultado": "OK",
+      "tempo": "2298 ms"
+    },
+    {
+      "etapa": "Análise de risco com IA salva o resultado no projeto",
+      "resultado": "OK",
+      "tempo": "668 ms"
+    },
+    {
+      "etapa": "IA sugere tarefas e o gerente adiciona as escolhidas",
+      "resultado": "OK",
+      "tempo": "9357 ms"
+    },
+    {
+      "etapa": "Mover tarefa no quadro Kanban atualiza o status",
+      "resultado": "OK",
+      "tempo": "1256 ms"
+    },
+    {
+      "etapa": "Formulário de projeto valida campos obrigatórios",
+      "resultado": "OK",
+      "tempo": "143 ms"
+    },
+    {
+      "etapa": "Cadastro de novo projeto",
+      "resultado": "OK",
+      "tempo": "220 ms"
+    },
+    {
+      "etapa": "Cadastro de cliente com validação de CNPJ",
+      "resultado": "OK",
+      "tempo": "4538 ms"
+    },
+    {
+      "etapa": "Admin altera valor/hora na tela de equipe",
+      "resultado": "OK",
+      "tempo": "457 ms"
+    },
+    {
+      "etapa": "Tema escuro (Context API) é aplicado e mantido",
+      "resultado": "OK",
+      "tempo": "7486 ms"
+    },
+    {
+      "etapa": "Colaborador entra e vê \"Minhas tarefas\" (sem dashboard)",
+      "resultado": "OK",
+      "tempo": "847 ms"
+    },
+    {
+      "etapa": "Colaborador lança horas na própria tarefa",
+      "resultado": "OK",
+      "tempo": "286 ms"
+    },
+    {
+      "etapa": "Cadastro de usuário valida senha forte e permite login",
+      "resultado": "OK",
+      "tempo": "1456 ms"
+    },
+    {
+      "etapa": "Token expirado no navegador força novo login",
+      "resultado": "OK",
+      "tempo": "61 ms"
+    },
+    {
+      "etapa": "Layout responsivo no celular",
+      "resultado": "OK",
+      "tempo": "1562 ms"
+    }
+  ],
+  "errosConsole": [
+    "[desktop] Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+}

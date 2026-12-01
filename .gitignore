@@ -1,0 +1,11 @@
+node_modules
+.env
+.env.local
+.env.*.local
+dist
+coverage
+*.log
+.DS_Store
+
+# Vercel CLI (pasta criada pelo vercel link / vercel build)
+.vercel
